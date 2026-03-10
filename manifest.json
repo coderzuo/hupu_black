@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "虎扑黑名单",
+  "version": "1.0.0",
+  "description": "在虎扑浏览时屏蔽黑名单用户的帖子和回复",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.hupu.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.hupu.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

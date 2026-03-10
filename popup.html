@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>虎扑过滤器</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>虎扑过滤器</h2>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="whitelist">
+        ✅ 白名单<span class="badge" id="badge-whitelist">0</span>
+      </button>
+      <button class="tab-btn" data-tab="graylist">
+        🟡 灰名单<span class="badge" id="badge-graylist">0</span>
+      </button>
+      <button class="tab-btn" data-tab="blacklist">
+        🔴 黑名单<span class="badge" id="badge-blacklist">0</span>
+      </button>
+      <button class="tab-btn" data-tab="keywords">
+        🔤 关键词<span class="badge" id="badge-keywords">0</span>
+      </button>
+    </div>
+
+    <!-- 白名单 -->
+    <div class="tab-content active" id="tab-whitelist">
+      <p class="tab-desc">该用户的帖子标题和用户名将以绿色高亮</p>
+      <div class="add-section">
+        <input type="text" id="whitelist-input" placeholder="输入虎扑用户名" autocomplete="off" />
+        <button id="whitelist-add-btn" class="btn btn-green">添加</button>
+      </div>
+      <div id="whitelist-error" class="error-msg" hidden></div>
+      <ul id="whitelist-ul" class="item-list"></ul>
+      <p class="empty-tip" id="whitelist-empty">暂无白名单用户</p>
+    </div>
+
+    <!-- 灰名单 -->
+    <div class="tab-content" id="tab-graylist">
+      <p class="tab-desc">该用户的帖子将隐藏，点击占位符可展开查看</p>
+      <div class="add-section">
+        <input type="text" id="graylist-input" placeholder="输入虎扑用户名" autocomplete="off" />
+        <button id="graylist-add-btn" class="btn btn-yellow">添加</button>
+      </div>
+      <div id="graylist-error" class="error-msg" hidden></div>
+      <ul id="graylist-ul" class="item-list"></ul>
+      <p class="empty-tip" id="graylist-empty">暂无灰名单用户</p>
+    </div>
+
+    <!-- 黑名单 -->
+    <div class="tab-content" id="tab-blacklist">
+      <p class="tab-desc">该用户的帖子将完全隐藏，无法展开查看</p>
+      <div class="add-section">
+        <input type="text" id="blacklist-input" placeholder="输入虎扑用户名" autocomplete="off" />
+        <button id="blacklist-add-btn" class="btn btn-red">添加</button>
+      </div>
+      <div id="blacklist-error" class="error-msg" hidden></div>
+      <ul id="blacklist-ul" class="item-list"></ul>
+      <p class="empty-tip" id="blacklist-empty">暂无黑名单用户</p>
+    </div>
+
+    <!-- 关键词 -->
+    <div class="tab-content" id="tab-keywords">
+      <p class="tab-desc">标题或内容含该词的帖子将被屏蔽</p>
+      <div class="add-section">
+        <input type="text" id="keyword-input" placeholder="输入关键词" autocomplete="off" />
+        <select id="keyword-type">
+          <option value="gray">灰度</option>
+          <option value="hard">完全</option>
+        </select>
+        <button id="keyword-add-btn" class="btn btn-gray">添加</button>
+      </div>
+      <div id="keyword-error" class="error-msg" hidden></div>
+
+      <div class="kw-section">
+        <div class="kw-section-header yellow">🟡 灰度关键词（点击可展开）</div>
+        <ul id="gray-keywords-ul" class="item-list"></ul>
+        <p class="empty-tip" id="gray-keywords-empty">暂无灰度关键词</p>
+      </div>
+
+      <div class="kw-section">
+        <div class="kw-section-header red">🔴 完全屏蔽关键词</div>
+        <ul id="black-keywords-ul" class="item-list"></ul>
+        <p class="empty-tip" id="black-keywords-empty">暂无完全屏蔽关键词</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
